@@ -28,14 +28,21 @@
  * Changelog:
  *
  * =======
+ * version 2.3.9 (by ConseilGouz)
+ *  + php 8.6 compatibility
+ *  + add SQL error check
+ *  + Joomla 6.2.1 / 5.4.11
+ *  + wordpress 7.1.5
+ *
+ * =======
  * version 2.3.6 (by ConseilGouz)
  *  + parser Error
  *  + Joomla 6.1.4 / 5.4.9
- * 
+ *
  * =======
  * version 2.3.5 (by ConseilGouz)
  *  + add progress bar in extensions list and files list search
- * 
+ *
  * =======
  * version 2.3.4 (by ConseilGouz)
  *  + error not defined $error
@@ -192,7 +199,7 @@ define('DEMO', false);
 
 define('DEBUG', false);              // Enable debugging (Note: there is no progress bar in debug mode)
 define('FULLDEBUG', false);          // Output a lot of information
-define('VERSION', '2.3.6');          // Version number of this script
+define('VERSION', '2.3.9');          // Version number of this script
 define('EXPERT', false);             // Display Kill file button and allow to specify a folder
 define('MAX_SIZE', 1 * 1024 * 1024); // One megabyte: skip files when filesize is greater than this max size.
 define('MAXFILESBYCYCLE', 500);      // Number of files to process by cycle, reduce this figure if you receive HTTP error 504 - Gateway timeout
@@ -795,7 +802,7 @@ class aeSecureLanguage
             }
         }
 
-        return true;
+        //return true;
     }
 
     public function ready(): bool
@@ -1101,7 +1108,7 @@ class aeSecureLog
             unlink($this->_sLogFile);
         }
 
-        return true;
+        //return true;
     }
 
     public function kill()
@@ -1386,7 +1393,7 @@ class aeSecureSession
             session_destroy();
         }
 
-        return true;
+        //return true;
     }
 
     public static function getInstance($bDestroy = false): self
@@ -1613,7 +1620,7 @@ class aeSecureProgressBar
 
         $this->aeSession = aeSecureSession::getInstance();
 
-        return true;
+        //return true;
     }
 
     /**
@@ -1944,7 +1951,7 @@ class aeSecureScan
             aeSecureDownload::get($file, 'settings/');
         }
 
-        return true;
+        //return true;
     }
 
     public function directory()
@@ -2536,8 +2543,12 @@ class aeSecureScan
             ->where($db->quoteName('locked').' = 0')
             ->where($db->quoteName('enabled').' = 1')
             ->where($db->quoteName('package_id').'= 0');
-
-        $db->setQuery($query);
+        try {
+            $db->setQuery($query);
+        } catch (Exception $e) {// error sql : no db ?
+            echo '<p class="text-danger">Erreur DB dans check_extensions</p>';
+            return;
+        }
         $extensions = $db->loadObjectList();
         $sites =  [];
 
@@ -3040,8 +3051,11 @@ class aeSecureScan
 
         [$this->_arrExtHashes] = $this->getExtHashes($CMS);
 
-        $this->check_extensions($CMS, $CMSVersion, $this->_arrExtHashes);
-
+        try {
+            $this->check_extensions($CMS, $CMSVersion, $this->_arrExtHashes);
+        } catch (Exception $e) {
+            echo '<p class="text-danger">Erreur lors de la récupération des extensions</p>';
+        }
         try {
             ob_end_flush();
             flush();
