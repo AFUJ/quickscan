@@ -21,7 +21,17 @@
   },
   {
     "risk": "danger",
-    "pattern": "(c2U2NF9kZWNvZGU)",
+    "pattern": "(^.*<\\?php.{600,}(\\?>|$).*$|^.*&lt;\\?php.{600,}(\\?&gt;|$).*$)",
+    "disclaimer": "HIGHPROBALITY"
+  },
+  {
+    "risk": "danger",
+    "pattern": "(^.*\\@.*_reporting\\(0\\).*$)",
+    "disclaimer": "HIGHPROBALITY"
+  },
+  {
+    "risk": "danger",
+    "pattern": "(c2U2NF9kZWNvZGU|c2hlbG|NoZWxs|zaGVsb|PD9waH|w/cGhw|8P3Boc|c3Rhd|N0YX|zdGF0|Y29we|NvcH|jb3B5|Y2hy|c3RyX|N0cl|zdHJf|ZXhlYy|V4ZWMo|leGVjK|ZWNob|ZXZhb|V2YW|ldmFs)",
     "disclaimer": "HIGHPROBALITY"
   },
   {
@@ -36,7 +46,7 @@
   },
   {
     "risk": "danger",
-    "pattern": "(JF9TRVJWRVI=|UkVRVUVTVF9VUkk=|SFRUUF9SRUZFUkVS|SFRUUF9VU0VSX0FHRU5U|SFRUUF9IT1NU|SFRUUF9VU0VSX0FHRU5U|UkVNT1RFX0FERFI=|U0NSSVBUX0ZJTEVOQU1F|UEhQX1NFTEY=|ZndyaXRl|c3RyX3JlcGxhY2U|c3Vic3Ry|ZXhwbG9kZQ|Zm9wZW4=|ZnJlYWQ=|Y3Rpb25fZXhpc3R|YmFzZTY0X2RlY29kZQ==|ZmlsZV9nZXRfY29udGVudHMg|cHJlZ19yZXBsYWNl|aHR0cDovL3Rpbnl1cmwuY29t|c2hlbGxfZXhlYw==|bXVsdGlwYXJ0L2Zvcm0tZGF0YQ==)",
+    "pattern": "(JF9TRVJWRVI=|UkVRVUVTVF9VUkk=|SFRUUF9SRUZFUkVS|SFRUUF9IT1NU|UkVNT1RFX0FERFI=|U0NSSVBUX0ZJTEVOQU1F|UEhQX1NFTEY=|ZndyaXRl|c3RyX3JlcGxhY2U|c3Vic3Ry|ZXhwbG9kZQ|Zm9wZW4=|ZnJlYWQ=|Y3Rpb25fZXhpc3R|YmFzZTY0X2RlY29kZQ==|ZmlsZV9nZXRfY29udGVudHMg|cHJlZ19yZXBsYWNl|aHR0cDovL3Rpbnl1cmwuY29t|c2hlbGxfZXhlYw==|bXVsdGlwYXJ0L2Zvcm0tZGF0YQ==)",
     "disclaimer": "HIGHPROBALITYBASE64KEYWORD"
   },
   {
@@ -46,12 +56,12 @@
   },
   {
     "risk": "warning",
-    "pattern": "(c2hlbG|NoZWxs|zaGVsb|c3lzdGVt|N5c3Rlb|zeXN0ZW|cmVwbGFjZ|JlcGxhY2|yZXBsYWNl|ZXhlYy|VjaG|lY2hv|ZnVuY3Rpb2|Z1bmN0aW9u|mdW5jdGlvb|aW5jbHVkZ|luY2x1ZG|pbmNsdWRl|cmVxdWlyZ|JlcXVpcm|yZXF1aXJl|YmFzZTY0|Jhc2U2N|iYXNlNj|SFRUUF9VU0VSX0FHRU5U|hUVFBfVVNFUl9BR0VOV|IVFRQX1VTRVJfQUdFTl|Z3ppbmZsYXRl|d6aW5mbGF0Z|nemluZmxhdG|Y3NsYXNoZX|NzbGFzaGVz|jc2xhc2hlc|ZXh0cmFjd|V4dHJhY3|leHRyYWN0|JF9HRV|RfR0VU|kX0dFV|JF9QT1NU|RfUE9TV|kX1BPU1|JF9DT09LSU|RfQ09PS0lF|kX0NPT0tJR|JF9SRVFVRVNU|RfUkVRVUVTV|kX1JFUVVFU1|R0xPQkFMU|dMT0JBTF|HTE9CQUxT|c2l6ZW9m|NpemVvZ|zaXplb2|cHJpbnRm|ByaW50Z|wcmludG|ZGVmaW5l|RlZmluZ|kZWZpbm)",
+    "pattern": "(c2hlbG|NoZWxs|zaGVsb|c3lzdGVt|N5c3Rlb|zeXN0ZW|cmVwbGFjZ|JlcGxhY2|yZXBsYWNl|ZXhlYy|VjaG|lY2hv|ZnVuY3Rpb2|Z1bmN0aW9u|mdW5jdGlvb|aW5jbHVkZ|luY2x1ZG|pbmNsdWRl|cmVxdWlyZ|JlcXVpcm|yZXF1aXJl|YmFzZTY0|Jhc2U2N|iYXNlNj|SFRUUF9VU0VSX0FHRU5U|hUVFBfVVNFUl9BR0VOV|IVFRQX1VTRVJfQUdFTl|Z3ppbmZsYXRl|d6aW5mbGF0Z|nemluZmxhdGb3Blb|9wZW|vcGVu|Y2xvc2|Nsb3Nl|jbG9zZ|YXJyYXlf|FycmF5X|hcnJheV|Y3NsYXNoZX|NzbGFzaGVz|jc2xhc2hlc|ZXh0cmFjd|V4dHJhY3|leHRyYWN0|JF9HRV|RfR0VU|kX0dFV|JF9QT1NU|RfUE9TV|kX1BPU1|JF9DT09LSU|RfQ09PS0lF|kX0NPT0tJR|JF9SRVFVRVNU|RfUkVRVUVTV|kX1JFUVVFU1|R0xPQkFMU|dMT0JBTF|HTE9CQUxT|c2l6ZW9m|NpemVvZ|zaXplb2|cHJpbnRm|ByaW50Z|wcmludG|ZGVmaW5l|RlZmluZ|kZWZpbm|aHR0cHM6Ly)",
     "disclaimer": "WARNINGBASE64ENCODEDPATTERN"
   },
   {
     "risk": "warning",
-    "pattern": "(Shell by .*)",
+    "pattern": "(w4ck1ng shell|Shell by .*|\\$sh3llColor|SHELL_PASSWORD|ConnectBackShell|ShellBOT|bindshell|FM_SESSION_ID|_Mybb|curl_get_from_webpage)",
     "disclaimer": "WARNINGNOTMANDATORYAVIRUS"
   },
   {
@@ -61,7 +71,7 @@
   },
   {
     "risk": "warning",
-    "pattern": "(AnonGhost|Backdoor|bash_history|bckdrprm|bindshell|bitchx|ConnectBackShell|Cybester90|crystalshell|cwings|dalnet|directmail|eggdrop|ekibastos|FaTaLisTiCz_Fx|FilesMan|FilesTools|fopo\\.com|guardservices|Hackeado|HaCkEr|hackmeplz|HackTeam|Hmei7|Inbox Mass Mailer|JCE Fucker|m0rtix|multiviews|phpremoteview|phpshell|phpshell|psybnc|r0nin|r57shell|raslan58|shell_exec|shellbot|\\$sh3llColor|spymeta|uname -a|undernet|upl0ad|vandal|viagra|vulnscan|Web Shell|Webshell|wrgggthhd|WSOsetcookie|WSOstripslashes|MagelangCyber|Baby_Drakon|3xp1r3|NinjaVirus|Hacked By|Punker2Bot|Zed0x|darkminz|ReaL_PuNiShEr|OoN_Boy|Pashkela|Webcommander|YENI3ERI|d3lete|K!LL3r|MrHazem|DX_Header_drawn|Dr\\.abolalh|C0derz\\.com|Mr\\.HiTman|IrSecTeam|FLoodeR|eriuqer|freetellafriend|c99ftpbrutecheck|profexor|.hell|ZOBUGTEL|M4ll3r|itsoknoproblembro|tmhapbzcerff)",
+    "pattern": "(AnonGhost|Backdoor|bash_history|bckdrprm|bitchx|Cybester90|crystalshell|cwings|dalnet|directmail|eggdrop|ekibastos|FaTaLisTiCz_Fx|FilesMan|FilesTools|fopo\\.com|guardservices|Hackeado|HaCkEr|hackmeplz|HackTeam|Hmei7|Inbox Mass Mailer|JCE Fucker|m0rtix|multiviews|phpremoteview|phpshell|phpshell|psybnc|r0nin|r57shell|raslan58|shell_exec|spymeta|uname -a|undernet|upl0ad|vandal|viagra|vulnscan|Web Shell|Webshell|wrgggthhd|WSOsetcookie|WSOstripslashes|MagelangCyber|Baby_Drakon|3xp1r3|NinjaVirus|Hacked By|Punker2Bot|Zed0x|darkminz|ReaL_PuNiShEr|OoN_Boy|Pashkela|Webcommander|YENI3ERI|d3lete|K!LL3r|MrHazem|DX_Header_drawn|Dr\\.abolalh|C0derz\\.com|Mr\\.HiTman|IrSecTeam|FLoodeR|eriuqer|freetellafriend|c99ftpbrutecheck|profexor|.hell|ZOBUGTEL|M4ll3r|itsoknoproblembro|tmhapbzcerff)",
     "disclaimer": "WARNINGNOTMANDATORYAVIRUS"
   }
 ]
