@@ -21,11 +21,6 @@
   },
   {
     "risk": "danger",
-    "pattern": "(^.*<\\?php.{600,}\\?>.*$",
-    "disclaimer": "HIGHPROBALITY"
-  },
-  {
-    "risk": "danger",
     "pattern": "(^.*\\@.*_reporting\\(0\\).*$)",
     "disclaimer": "HIGHPROBALITY"
   },
