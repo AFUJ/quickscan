@@ -21,7 +21,7 @@
   },
   {
     "risk": "danger",
-    "pattern": "(^.*<\\?php.{600,}(\\?>|$).*$|^.*&lt;\\?php.{600,}(\\?&gt;|$).*$)",
+    "pattern": "(^.*<\\?php.{600,}\\?>.*$",
     "disclaimer": "HIGHPROBALITY"
   },
   {
